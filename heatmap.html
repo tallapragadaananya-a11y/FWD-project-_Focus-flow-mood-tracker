@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixelated Heatmap</title>
+    <link rel="stylesheet" href="styles.css">
+<script>
+    // Dark mode loader - Light mode is default
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '☀️ Light';
+        } else {
+            document.body.classList.remove('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '🌙 Dark';
+        }
+    });
+</script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="pomodoro.html">Pomodoro</a>
+        <a href="heatmap.html">Heatmap</a>
+        <a href="history.html">History</a>
+    </nav>
+
+    <header>
+        <h1>Pixelated Progress Heatmap</h1>
+    </header>
+
+    <section class="controls" style="margin:20px 0; text-align:center;">
+        <label>Show for habit: 
+            <select id="habit-filter">
+                <option value="">Select a habit…</option>
+            </select>
+        </label>
+        <div style="margin:16px 0;">
+            <button id="btn-this-year">This Year</button>
+            <button id="btn-all-time">All Time</button>
+        </div>
+    </section>
+
+    <div id="no-data-message" style="text-align:center; color:#666; margin:40px 0; font-size:1.1rem;">
+        Select a habit and time range to see your progress
+    </div>
+
+    <!-- Calendar View -->
+    <section>
+        <h2>Calendar View – Last Month</h2>
+        <div id="calendar-grid" style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; max-width:420px; margin:0 auto;"></div>
+    </section>
+
+    <!-- Weekly / Monthly Summary -->
+    <div style="text-align:center; margin:20px 0;">
+        <button class="summary-tab active" data-view="weekly">Weekly</button>
+        <button class="summary-tab" data-view="monthly">Monthly</button>
+    </div>
+    <div id="weekly-summary" class="summary-view"></div>
+    <div id="monthly-summary" class="summary-view" style="display:none;"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedMode = localStorage.getItem('darkMode');
+
+        // Only enable dark if explicitly saved as 'enabled'
+        // If no value exists → stay in light mode
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '☀️ Light';
+        } else {
+            // Make sure it's removed (clean state)
+            document.body.classList.remove('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '🌙 Dark';
+        }
+    });
+</script>
+
+    <script src="heatmap.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History</title>
+    <link rel="stylesheet" href="styles.css">
+<script>
+    // Dark mode loader - Light mode is default
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '☀️ Light';
+        } else {
+            document.body.classList.remove('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '🌙 Dark';
+        }
+    });
+</script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="pomodoro.html">Pomodoro</a>
+        <a href="heatmap.html">Heatmap</a>
+        <a href="history.html">History</a>
+    </nav>
+    <header>
+        <h1>Session History</h1>
+    </header>
+    <ul id="history-list"style="list-style: none; padding: 0;"></ul>
+
+<!-- Keep the clear all button if you still want it -->
+<div style="text-align: center; margin: 40px 0;">
+    <button id="clear-history" style="background: #ff6666; color: white; padding: 12px 28px; border: none; cursor: pointer;">
+        Clear All History
+    </button>
+</div>
+<script>
+    // Apply saved dark mode on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '☀️ Light';
+        }
+    });
+
+    // When toggling, save preference
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        if (document.body.classList.contains('dark')) {
+            localStorage.setItem('darkMode', 'enabled');
+        } else {
+            localStorage.setItem('darkMode', 'disabled');
+        }
+    });
+</script>
+    <script src="history.js"></script>
+</body>
+</html>

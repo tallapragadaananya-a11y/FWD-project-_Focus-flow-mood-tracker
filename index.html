@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus-Flow Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Dark mode loader - Light mode is default
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '☀️ Light';
+        } else {
+            document.body.classList.remove('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '🌙 Dark';
+        }
+    });
+</script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="pomodoro.html">Pomodoro</a>
+        <a href="heatmap.html">Heatmap</a>
+        <a href="history.html">History</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <div class="user-header" style="text-align:right; margin:10px 20px 0 0;">
+        <span id="greeting">Hi, Guest</span>
+        <button id="logout-btn" style="margin-left:16px; padding:6px 14px; background:#444; color:white; border:none; cursor:pointer;">Logout</button>
+        <button id="theme-toggle" style="margin-left:10px; padding:6px 14px; background:#333; color:white; border:none; cursor:pointer;">🌙 Dark</button>
+    </div>
+
+    <header>
+        <h1>Aura Flow</h1>
+        <p>Focus-Flow & Mood Tracker</p>
+    </header>
+
+    <section id="insights">
+        <h2>Insights</h2>
+        <p id="productive-habit"></p>
+        <p id="mood-correlation"></p>
+        <div id="recommendations"></div>
+
+        <div class="stats-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin:24px 0;">
+            <div class="stat-card"><h3>Current Streak</h3><p id="streak-count" class="big-number">0 days</p></div>
+            <div class="stat-card"><h3>Total Sessions</h3><p id="total-sessions" class="big-number">0</p></div>
+            <div class="stat-card"><h3>Avg Mood</h3><p id="avg-mood" class="big-number">—</p></div>
+            <div class="stat-card"><h3>Most Used Habit</h3><p id="top-habit" class="big-number">—</p></div>
+        </div>
+    </section>
+
+    <section id="quick-mood-log" style="margin:40px 0; padding:20px; background:white; border:2px solid #000; box-shadow:4px 4px 0 #000;">
+        <h2>Quick Mood Check-in</h2>
+        <p>Log how you feel right now (no timer needed)</p>
+
+        <select id="quick-habit-select">
+            <option value="">No specific activity (just mood)</option>
+        </select>
+
+        <div class="emoji-picker" style="margin:20px 0; display:flex; flex-wrap:wrap; gap:16px; justify-content:center;">
+            <label><input type="radio" name="quick-mood" value="🤩"> 🤩</label>
+            <label><input type="radio" name="quick-mood" value="🙂"> 🙂</label>
+            <label><input type="radio" name="quick-mood" value="😐"> 😐</label>
+            <label><input type="radio" name="quick-mood" value="😫"> 😫</label>
+            <label><input type="radio" name="quick-mood" value="😡"> 😡</label>
+        </div>
+
+        <div style="margin-top:16px;">
+            <label for="quick-notes">Notes (optional):</label><br>
+            <textarea id="quick-notes" rows="3" placeholder="How did it feel? What helped?" style="width:100%; padding:8px;"></textarea>
+        </div>
+
+        <button id="submit-quick-mood">Save Mood</button>
+    </section>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

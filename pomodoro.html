@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="styles.css">
+<script>
+    // Dark mode loader - Light mode is default
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedMode = localStorage.getItem('darkMode');
+
+        if (savedMode === 'enabled') {
+            document.body.classList.add('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '☀️ Light';
+        } else {
+            document.body.classList.remove('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '🌙 Dark';
+        }
+    });
+</script>
+</head>
+<body class="zen-mode">
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="pomodoro.html">Pomodoro</a>
+        <a href="heatmap.html">Heatmap</a>
+        <a href="history.html">History</a>
+    </nav>
+    <header>
+        <h1>Pomodoro Focus Timer</h1>
+    </header>
+    <select id="habit-select">
+        <option value="Reading">Reading</option>
+        <option value="Coding">Coding</option>
+        <option value="Exercise">Exercise</option>
+        <option value="Writing">Writing</option>
+    </select>
+    <div class="timer-input-group" style="margin: 20px 0; text-align: center;">
+    <label>Set duration:</label><br>
+    <div style="display: inline-flex; gap: 8px; align-items: center; font-size: 1.1rem;">
+        <input type="number" id="hours" min="0" max="23" value="0" style="width: 60px; text-align: center;"> h
+        <input type="number" id="minutes" min="0" max="59" value="25" style="width: 60px; text-align: center;"> m
+        <input type="number" id="seconds" min="0" max="59" value="0" style="width: 60px; text-align: center;"> s
+    </div>
+</div>
+    <button id="start-timer">Start</button>
+    <div id="timer-display">25:00</div>
+    <p id="total-duration" style="font-size: 0.95rem; color: #555; margin-top: 8px;">
+    Total: 00:25:00
+</p>
+    <p id="distraction-counter">Distractions: 0</p>
+    <!-- Inside <body>, replace the old ambient toggle -->
+
+<div class="ambient-controls" style="margin: 20px 0; text-align: center;">
+    <label>Ambient Sound during focus:</label><br>
+
+    <select id="ambient-select">
+        <option value="none">None / Silent</option>
+        <option value="rain">Rain (built-in)</option>
+        <option value="white">White Noise (built-in)</option>
+        <option value="custom">My own audio file...</option>
+    </select>
+
+    <!-- Shown only when custom is selected -->
+    <div id="custom-upload" class="hidden" style="margin-top: 12px;">
+        <input type="file" id="custom-audio" accept="audio/*">
+        <p style="font-size: 0.9rem; color: #666; margin-top: 8px;">
+            Choose mp3 / wav / ogg file (loops automatically)
+        </p>
+    </div>
+
+    <label style="margin-top: 12px; display: block;">
+        <input type="checkbox" id="ambient-toggle" checked> Play during focus sessions
+    </label>
+</div>
+<!-- Keep your existing <audio> elements, but we'll control them dynamically -->
+<audio id="rain-audio" loop src="sounds/rain-loop.mp3"></audio>
+<audio id="white-audio" loop src="sounds/white-noise-loop.mp3"></audio>
+<audio id="custom-audio-player" loop></audio>  <!-- dynamic source -->
+<audio id="completion-audio" src="sounds/completion.mp3"></audio>
+    <div id="mood-modal" class="modal hidden">
+        <h2>How do you feel?</h2>
+        <div class="emoji-picker">
+            <label><input type="radio" name="mood" value="🤩"> 🤩 (Joy)</label>
+            <label><input type="radio" name="mood" value="🙂"> 🙂 (Happy)</label>
+            <label><input type="radio" name="mood" value="😐"> 😐 (Neutral)</label>
+            <label><input type="radio" name="mood" value="😫"> 😫 (Drained)</label>
+            <label><input type="radio" name="mood" value="😡"> 😡 (Angry)</label>
+            <!-- Add more based on document colors -->
+        </div>
+        <div style="margin-top:16px;">
+    <label for="session-notes">Notes (optional):</label><br>
+    <textarea id="session-notes" rows="3" placeholder="Thoughts about this session..." style="width:100%; padding:8px; font-family:Courier New;"></textarea>
+</div>
+        <button id="submit-mood">Submit</button>
+    </div>
+    <audio id="completion-audio" src="sounds/completion.mp3"></audio>
+    <audio id="ambient-audio" src="sounds/ambient-rain.mp3" loop></audio>
+    <script>
+    // Apply saved dark mode on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark');
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.textContent = '☀️ Light';
+        }
+    });
+
+    // When toggling, save preference
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        if (document.body.classList.contains('dark')) {
+            localStorage.setItem('darkMode', 'enabled');
+        } else {
+            localStorage.setItem('darkMode', 'disabled');
+        }
+    });
+</script>
+    <script src="pomodoro.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus-Flow - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-login-page">   <!-- Forces light theme always -->
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h1>Aura Flow</h1>
+            <p class="tagline">Enter Flow • Track Mood • Stay Focused</p>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username / Email</label>
+                    <input type="text" id="username" placeholder="Enter your username or email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
+
+            <div class="extra-links">
+                <a href="#" id="forgot-password">Forgot password?</a>
+                <span> • </span>
+                <a href="#" id="signup-link">Create account</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
